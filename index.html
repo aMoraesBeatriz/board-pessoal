@@ -1,382 +1,1158 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-br">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>meu board de tarefas</title>
+<title>meu board de tarefas ♡</title>
+
 <style>
-:root{--pink:#ef9cff;--pink2:#f8d8ff;--purple:#b94bd5;--deep:#4c075b;--lav:#b77be0;--yellow:#ffe88a;--paper:#fff0b9;--ink:#34123b;--line:#fff;--green:#00d6a5;--red:#ff5b18}
-*{box-sizing:border-box}body{margin:0;color:var(--ink);font-family:"Trebuchet MS",Arial,sans-serif;background:#fff7ff;min-height:100vh}
-.app{max-width:1600px;margin:auto;padding:18px;display:grid;grid-template-columns:300px minmax(0,1fr);gap:10px;min-height:100vh}
-.sidebar,.main{min-width:0}.panel{background:linear-gradient(145deg,#e58cf6,#fbe6ff);border:1px solid #edb5fa}
-.side-head,.column-head{background:linear-gradient(180deg,#e58cf6,#f9e5ff);text-align:center;text-transform:uppercase;letter-spacing:1.5px;font-family:Georgia,serif;color:#9224a7;font-size:13px;padding:15px 10px}
-.random-panel{margin-top:4px;min-height:calc(100% - 48px);display:flex;flex-direction:column;padding:14px;gap:12px}
-.random-list{display:flex;flex-wrap:wrap;gap:9px;align-content:flex-start;flex:1}
-.random-list .task{width:calc(50% - 5px);min-height:92px}
-.legend{display:grid;gap:8px;padding:12px 4px 0;font-size:12px;text-transform:uppercase}
-.legend div{display:flex;align-items:center;gap:12px}
-.burst{width:30px;height:30px;display:inline-grid;place-items:center;clip-path:polygon(50% 0,61% 20%,82% 5%,78% 30%,100% 37%,81% 52%,98% 72%,71% 72%,65% 100%,47% 80%,27% 98%,27% 73%,0 66%,19% 48%,2% 26%,31% 29%);border:1px solid #111;flex:none}
-.green{background:#00d7a7}.yellow{background:#ffdf26}.red{background:#ff4a12}
-.main{display:flex;flex-direction:column;gap:8px}
-.hero{min-height:132px;position:relative;overflow:hidden;padding:22px 28px;background:linear-gradient(130deg,#e68bf5,#fceaff);border:1px solid #edb5fa;display:flex;align-items:center;gap:18px}
-.hero-copy{max-width:390px;z-index:1}.hero h1{font-family:Georgia,serif;font-size:22px;font-weight:400;color:#8d219e;margin:0 0 8px}.hero p{font-size:12px;line-height:1.5;margin:0;color:#6d2878}
-.hero-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-button,.btn{border:1px solid #d87ce9;background:#fff0ff;color:#79218a;padding:9px 12px;border-radius:5px;cursor:pointer;font:inherit;font-size:12px;transition:.15s}
-button:hover,.btn:hover{transform:translateY(-1px);filter:brightness(.98)}
-button.primary{background:#8e16a8;color:#fff;border-color:#8e16a8}
-.paper-art{margin-left:auto;display:flex;align-items:center;gap:0;transform:rotate(-3deg);padding-right:20px}
-.paper-art i{display:block;width:55px;height:58px;margin-left:-5px;box-shadow:0 5px 12px #7b2d8b22;transform:rotate(var(--r));background:var(--c)}
-.toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:2px 0}
-.toolbar input{flex:1;min-width:170px}
-input,select,textarea{border:1px solid #e5a6ef;border-radius:5px;padding:10px;background:#fffaff;color:var(--ink);font:inherit;font-size:13px;min-width:0}
-.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;flex:1;min-height:500px}
-.column{background:linear-gradient(155deg,#e991f6,#fbeaff);border:1px solid #edb5fa;min-width:0;display:flex;flex-direction:column}
-.column-head{padding:13px 5px;border-bottom:5px solid #fff}
-.column-head span{display:block;font-size:10px;opacity:.7;margin-top:3px;letter-spacing:0}
-.task-list{padding:9px;display:flex;align-content:flex-start;align-items:flex-start;flex-wrap:wrap;gap:9px;min-height:220px;flex:1}
-.task{position:relative;width:calc(50% - 5px);min-height:82px;padding:10px 9px 9px;box-shadow:0 3px 7px #57205d20;cursor:grab;overflow-wrap:anywhere;transition:transform .15s,opacity .15s}
-.task:active{cursor:grabbing}.task.dragging{opacity:.35}
-.task.cream{background:linear-gradient(145deg,#fff0a8,#fff8d9)}.task.purple{background:linear-gradient(145deg,#c18ae8,#a866d4);color:white}.task.magenta{background:linear-gradient(145deg,#680477,#d23be5);color:white}
-.task.done{opacity:.45}.task.done .task-title{text-decoration:line-through}
-.task small{display:block;font-size:8px;text-transform:uppercase;letter-spacing:.4px;font-weight:bold;margin-bottom:7px;opacity:.85}
-.task-title{font-size:10px;line-height:1.35;font-weight:700;text-transform:uppercase;white-space:pre-wrap}
-.task .flag{position:absolute;right:4px;top:4px;width:23px;height:23px;clip-path:polygon(50% 0,61% 20%,82% 5%,78% 30%,100% 37%,81% 52%,98% 72%,71% 72%,65% 100%,47% 80%,27% 98%,27% 73%,0 66%,19% 48%,2% 26%,31% 29%);border:1px solid #111}
-.task-tools{display:none;position:absolute;right:3px;bottom:3px;gap:2px}
-.task:hover .task-tools{display:flex}.task-tools button{font-size:10px;padding:3px 5px;background:#fff;color:#481252;border:0}
-.add-card{width:calc(50% - 5px);min-height:42px;border:1px dashed #c85cda;background:#ffffff40;color:#8e269e;font-size:11px}
-.empty{width:100%;text-align:center;color:#a34cb0;font-size:11px;padding:20px 5px}
-.footer{font-size:10px;color:#9b60a5;text-align:right;padding:2px}
-dialog{border:1px solid #d77ce8;border-radius:10px;padding:0;width:min(440px,calc(100% - 28px));box-shadow:0 20px 70px #35103c55;color:var(--ink)}
-dialog::backdrop{background:#35103c66}.modal{padding:18px;background:linear-gradient(145deg,#fff,#fff0ff)}.modal h2{font:normal 20px Georgia;margin:0 0 14px;color:#8d219e}.form-grid{display:grid;gap:10px}.form-grid label{font-size:11px;text-transform:uppercase;letter-spacing:.5px;display:grid;gap:5px}.form-row{display:grid;grid-template-columns:1fr 1fr;gap:9px}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:15px}
-@media(max-width:900px){.app{grid-template-columns:1fr}.random-panel{min-height:190px}.random-list .task{width:130px}.board{grid-template-columns:repeat(2,minmax(0,1fr))}.paper-art{transform:scale(.8);transform-origin:right center;padding-right:0}}
-@media(max-width:520px){
- .app{padding:8px;gap:8px}.hero{padding:15px;min-height:112px}.hero h1{font-size:18px}.paper-art{display:none}
- .toolbar{display:grid;grid-template-columns:1fr 1fr}.toolbar input{grid-column:1/-1;width:100%}.toolbar select{grid-column:1/-1;width:100%}
- .board{grid-template-columns:1fr;gap:9px}.column-head{padding:12px}.task-list{min-height:80px;padding:8px;gap:8px}
- .task{width:calc(50% - 4px);min-height:96px;padding:12px 10px}.task-title{font-size:11px}.task small{font-size:9px}
- .task-tools{display:flex;opacity:.85}.task-tools button{padding:6px 8px;font-size:12px}
- .add-card{min-height:48px;width:calc(50% - 4px)}.side-head{padding:12px}.random-panel{padding:10px}
- button{min-height:40px}.form-row{grid-template-columns:1fr 1fr}
-}
-@media(min-width:521px) and (max-width:900px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}.task{width:calc(50% - 5px)}}
-.task-meta{display:flex;flex-wrap:wrap;gap:4px;margin-top:7px}
-.mini-tag{font-size:8px;padding:3px 5px;border-radius:8px;background:#ffffff9c;color:#54205e;line-height:1.2}
-.due-tag{background:#ffe0a6;color:#743b00}.due-tag.late{background:#ffb8b8;color:#790d0d}
-body{background:var(--page-bg,#fff7ff)}
-.panel,.column{background:linear-gradient(155deg,var(--theme-primary,#e991f6),var(--theme-card,#fbeaff))}
-.hero,.side-head,.column-head{background:linear-gradient(160deg,var(--theme-primary,#e58cf6),var(--theme-card,#f9e5ff))}
-button.primary{background:var(--theme-accent,#8e16a8);border-color:var(--theme-accent,#8e16a8)}
-
-
-/* visual arredondado inspirado na referência enviada */
-:root{
- --pink:#f2a0b4;--pink2:#ffe0d9;--purple:#d87591;--deep:#783e59;
- --paper:#fff4e5;--ink:#503b46;--line:#f3c8cf;--green:#24c5a0;
-}
-body{
- background:linear-gradient(145deg,#f3a7b8 0%,#ffe4d8 48%,#fff6e8 100%);
- color:#503b46;
- font-family:"Trebuchet MS",Arial,sans-serif;
-}
-.app{max-width:1700px;gap:16px;padding:20px}
-.panel,.column,.hero,.side-head,.column-head{
- border:1px solid #ffffffa8;
- border-radius:25px;
- overflow:hidden;
-}
-.side-head,.column-head{
- background:linear-gradient(145deg,#f1a3b5,#f9c9c8 55%,#fff0df);
- color:#98536b;
- font-family:Georgia,serif;
- letter-spacing:2px;
-}
-.random-panel{
- background:linear-gradient(160deg,#f3a9bc,#f8c9d1 55%,#ffeddf);
- border-radius:0 0 25px 25px;
- padding:16px;
-}
-.hero{
- border-radius:30px;
- min-height:170px;
- padding:28px 34px;
- background:linear-gradient(115deg,#ef9fb3 0%,#f6b9bd 45%,#fff0df 100%);
- box-shadow:0 12px 32px #a75e7120;
-}
-.hero h1{
- color:#fff7ef;
- font-family:Georgia,"Times New Roman",serif;
- font-size:clamp(27px,3vw,42px);
- letter-spacing:-1.5px;
- text-shadow:0 2px 12px #9f536633;
-}
-.hero p{color:#774b5c;font-size:13px;max-width:370px}
-.paper-art i{border-radius:13px;box-shadow:0 8px 18px #9d536022}
-.board{gap:12px}
-.column{
- background:linear-gradient(160deg,#f6bdc9,#f8d9d8 50%,#fff0e2);
- box-shadow:0 8px 24px #a75e7117;
-}
-.column-head{
- border:0;border-radius:0;
- border-bottom:1px solid #ffffffa8;
- padding:17px 8px;
- font-size:14px;
-}
-.task-list{padding:12px;gap:10px}
-.task{
- border-radius:15px;
- min-height:105px;
- padding:13px 11px 11px;
- box-shadow:0 5px 13px #70475b20;
- border:1px solid #ffffff80;
- transition:transform .18s,box-shadow .18s;
-}
-.task:hover{transform:translateY(-3px);box-shadow:0 10px 20px #70475b25}
-.task.cream{background:linear-gradient(145deg,#fff4d7,#fffaf0);color:#59434b}
-.task.purple{background:linear-gradient(145deg,#d5a2c4,#bd8eb8);color:#fff}
-.task.magenta{background:linear-gradient(145deg,#8b526f,#d47f9b);color:#fff}
-.task-title{font-size:10px;line-height:1.5;letter-spacing:.25px}
-.task small{font-size:8px;letter-spacing:1px}
-.mini-tag{border-radius:999px;padding:4px 7px;background:#ffffffb8;color:#674b58}
-.mini-tag.due-tag{background:#ffe2b8;color:#805326}
-.mini-tag.due-tag.late{background:#ffd0d0;color:#8c3030}
-.add-card{
- border-radius:14px;border:1px dashed #c67d91;
- background:#ffffff50;color:#91556a;
-}
-button,.btn,input,select,textarea{
- border-radius:14px;
-}
-button,.btn{
- padding:10px 15px;
- background:#fff8f1;
- color:#875267;
- border:1px solid #efc2c9;
- box-shadow:0 3px 9px #a75e7110;
-}
-button.primary{background:#b85f7d;color:#fff;border-color:#b85f7d}
-input,select,textarea{
- background:#fffaf5;border:1px solid #edc3c8;color:#503b46;
-}
-.toolbar{gap:9px}
-.toolbar input,.toolbar select{border-radius:999px}
-.legend{color:#744e5d}
-.burst{border-radius:50%;clip-path:polygon(50% 0,61% 20%,82% 5%,78% 30%,100% 37%,81% 52%,98% 72%,71% 72%,65% 100%,47% 80%,27% 98%,27% 73%,0 66%,19% 48%,2% 26%,31% 29%)}
-dialog{border:1px solid #edc3c8;border-radius:25px;overflow:hidden}
-.modal{background:linear-gradient(145deg,#fffaf5,#ffe9e7);padding:22px}
-.modal h2{color:#a45d75;font-family:Georgia,serif}
-.footer{color:#865f6b}
-@media(max-width:900px){
- .app{padding:12px;gap:12px}
- .hero{border-radius:24px}
- .random-panel{border-radius:0 0 22px 22px}
-}
-@media(max-width:520px){
- .app{padding:9px;gap:10px}
- .hero{border-radius:22px;padding:19px;min-height:130px}
- .hero h1{font-size:27px}
- .board{gap:10px}
- .column{border-radius:20px}
- .column-head{border-radius:0;font-size:13px;padding:15px}
- .task-list{padding:10px;gap:8px}
- .task{border-radius:14px;min-height:112px;padding:12px 9px}
- .task-title{font-size:10px}
- .toolbar button{border-radius:999px}
- .side-head{border-radius:20px 20px 0 0}
- .task-tools button{border-radius:9px}
+:root {
+  --red: #b83242;
+  --red-dark: #8e2939;
+  --rose: #df929b;
+  --rose-light: #f4caca;
+  --pink: #fbe6e6;
+  --white: #fffdfb;
+  --paper: #fff5ee;
+  --ink: #633b43;
+  --green: #35b994;
+  --yellow: #e9b943;
+  --urgent: #e34b48;
 }
 
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(145deg,#fffafa,#fce8e8,#fff5ef);
+  color: var(--ink);
+  font-family: "Trebuchet MS",Arial,sans-serif;
+}
+
+button,input,select,textarea { font: inherit; }
+
+button {
+  border: 1px solid #edc1c5;
+  background: #fffafa;
+  color: #963e4c;
+  padding: 10px 15px;
+  border-radius: 13px;
+  cursor: pointer;
+  transition: .15s;
+  font-size: 12px;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  filter: brightness(.98);
+}
+
+button.primary {
+  background: var(--red);
+  color: white;
+  border-color: var(--red);
+}
+
+input,select,textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 11px;
+  border: 1px solid #e8bfc3;
+  border-radius: 12px;
+  background: white;
+  color: var(--ink);
+  outline-color: var(--rose);
+}
+
+.app {
+  max-width: 1750px;
+  min-height: 100vh;
+  margin: auto;
+  padding: 18px;
+  display: grid;
+  grid-template-columns: 260px minmax(0,1fr);
+  gap: 15px;
+}
+
+.sidebar,.main { min-width: 0; }
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+}
+
+.panel,.column {
+  background: linear-gradient(150deg,#f3c5c9,#fff0ee);
+  border: 1px solid #f0c9cc;
+  border-radius: 22px;
+  overflow: hidden;
+}
+
+.side-head,.column-head {
+  background: linear-gradient(145deg,#d98790,#f5d5d5,#fffafa);
+  color: #984554;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font: 14px Georgia,serif;
+  padding: 17px 10px;
+}
+
+.random-panel {
+  flex: 1;
+  min-height: 350px;
+  margin-top: 5px;
+  padding: 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.random-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 9px;
+  flex: 1;
+}
+
+.random-list .task { width: 100%; }
+
+.legend {
+  display: grid;
+  gap: 9px;
+  padding: 12px 4px 5px;
+  border-top: 1px solid #ffffffaa;
+  font-size: 11px;
+  text-transform: uppercase;
+}
+
+.legend div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.burst {
+  width: 24px;
+  height: 24px;
+  display: inline-block;
+  clip-path: polygon(50% 0,61% 20%,82% 5%,78% 30%,100% 37%,81% 52%,98% 72%,71% 72%,65% 100%,47% 80%,27% 98%,27% 73%,0 66%,19% 48%,2% 26%,31% 29%);
+}
+
+.green { background: var(--green); }
+.yellow { background: #ffdb43; }
+.red { background: var(--urgent); }
+
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.hero {
+  min-height: 160px;
+  padding: 27px 32px;
+  border: 1px solid #f0c9cc;
+  border-radius: 27px;
+  background: linear-gradient(120deg,#d98790,#edb6b9 50%,#fff0e7);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  box-shadow: 0 10px 28px #a75e7118;
+}
+
+.hero-copy { max-width: 450px; }
+
+.hero h1 {
+  margin: 0 0 10px;
+  font: normal clamp(27px,3vw,40px) Georgia,serif;
+  color: #fffaf5;
+  letter-spacing: -1px;
+}
+
+.hero p {
+  font-size: 12px;
+  line-height: 1.6;
+  color: #713e46;
+  margin: 0;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 15px;
+}
+
+.paper-art {
+  margin-left: auto;
+  display: flex;
+  transform: rotate(-5deg);
+  padding-right: 15px;
+}
+
+.paper-art i {
+  display: block;
+  width: 47px;
+  height: 62px;
+  margin-left: -5px;
+  border-radius: 10px;
+  box-shadow: 0 7px 16px #713e4622;
+  transform: rotate(var(--r));
+  background: var(--c);
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  align-items: center;
+}
+
+.toolbar input {
+  flex: 1;
+  min-width: 170px;
+  border-radius: 30px;
+}
+
+.toolbar select {
+  width: auto;
+  min-width: 165px;
+  border-radius: 30px;
+}
 </style>
 </head>
-<body>
-<div class="app">
- <aside class="sidebar">
-  <div class="side-head">random items</div>
-  <div class="panel random-panel">
-   <div class="random-list" id="randomList"></div>
-   <div class="legend">
-    <div><span class="burst green"></span> tá de boa</div>
-    <div><span class="burst yellow"></span> dá atenção aqui</div>
-    <div><span class="burst red"></span> urgente!!</div>
-   </div>
-  </div>
- </aside>
- <main class="main">
-  <header class="hero">
-   <div class="hero-copy">
-    <h1>um passo de cada vez 🌷</h1>
-    <p>escolha uma tarefa, teste sua prioridade e organize a bagunça com algum charme.</p>
-    <div class="hero-actions">
-     <button class="primary" id="newTask">+ nova tarefa</button>
-     <button id="randomPick">escolher uma aleatória</button>
-     <button id="clearSearch">limpar busca</button>
-    </div>
-   </div>
-   <div class="paper-art" aria-hidden="true">
-    <i style="--c:#f4c5ff;--r:8deg"></i><i style="--c:#640276;--r:-4deg"></i><i style="--c:#b72bd2;--r:9deg"></i><i style="--c:#ffeb9c;--r:12deg"></i><i style="--c:#b77be0;--r:5deg"></i><i style="--c:#dba5e8;--r:-2deg"></i>
-   </div>
-  </header>
-  <div class="toolbar">
-   <input id="search" placeholder="buscar tarefa..." aria-label="buscar tarefa">
-   <select id="filter"><option value="all">todas as tarefas</option><option value="open">em andamento</option><option value="done">concluídas</option><option value="green">tá de boa</option><option value="yellow">atenção</option><option value="red">urgente</option></select>
-   <button id="themeBtn">🎨 temas</button>
-   <button id="exportBtn">exportar backup</button>
-   <button id="importBtn">importar</button>
-   <input type="file" id="importFile" accept="application/json" hidden>
-  </div>
-  <section class="board" id="board"></section>
-  <div class="footer" id="summary"></div>
- </main>
-</div>
-<dialog id="taskDialog">
- <form class="modal" id="taskForm">
-  <h2 id="dialogTitle">nova tarefa</h2>
-  <div class="form-grid">
-   <label>título<input id="taskTitle" required maxlength="90" placeholder="ex.: estudar harmonia"></label>
-   <div class="form-row">
-    <label>categoria<select id="taskCategory"><option value="health">health</option><option value="projects">projects</option><option value="studies">studies</option><option value="spirituality">spirituality</option><option value="random">random items</option></select></label>
-    <label>tipo de cartão<select id="taskColor"><option value="cream">amarelo</option><option value="purple">lilás</option><option value="magenta">roxo</option></select></label>
-   </div>
-   <div class="form-row">
-    <label>prioridade<select id="taskPriority"><option value="">sem marcador</option><option value="green">tá de boa</option><option value="yellow">atenção</option><option value="red">urgente</option></select></label>
-    <label>prazo<input id="taskDue" type="date"></label>
-    <label>tempo estimado<select id="taskTime"><option value="">não definido</option><option value="5 min">5 min</option><option value="15 min">15 min</option><option value="30 min">30 min</option><option value="1 hora">1 hora</option><option value="2 horas">2 horas</option><option value="meio período">meio período</option><option value="dia inteiro">dia inteiro</option></select></label>
-   </div>
-   <label>tags (separe por vírgula)<input id="taskTags" maxlength="120" placeholder="ex.: foco, urgente, reunião"></label>
-   <label>anotações<textarea id="taskNotes" rows="3" placeholder="detalhes, links ou lembretes..."></textarea></label>
-  </div>
-  <div class="modal-actions"><button type="button" id="cancelDialog">cancelar</button><button class="primary" type="submit">salvar tarefa</button></div>
- </form>
-</dialog>
-<dialog id="themeDialog">
- <form class="modal" id="themeForm">
-  <h2>criar um tema</h2>
-  <div class="form-grid">
-   <label>nome do tema<input id="themeName" maxlength="24" required placeholder="ex.: lavanda noturna"></label>
-   <div class="form-row">
-    <label>cor principal<input id="themePrimary" type="color" value="#e58cf6"></label>
-    <label>cor de fundo<input id="themeBackground" type="color" value="#fff7ff"></label>
-   </div>
-   <div class="form-row">
-    <label>cor dos cartões<input id="themeCard" type="color" value="#fbe6ff"></label>
-    <label>cor de destaque<input id="themeAccent" type="color" value="#8e16a8"></label>
-   </div>
-   <label>temas salvos<select id="savedThemes"><option value="">selecione um tema salvo</option></select></label>
-  </div>
-  <div class="modal-actions">
-   <button type="button" id="deleteTheme">excluir tema</button>
-   <button type="button" id="closeTheme">fechar</button>
-   <button type="submit" class="primary">salvar tema</button>
-  </div>
- </form>
-</dialog>
-<script>
-const seed=[
-['health','consultas','psiquiatra - 2/1h\n[horário a confirmar]','cream',''],
-['health','consultas','comprar vitaminas\nmultivitamínicas','cream',''],
-['health','cotidiano','beber 3 litros de água','purple',''],
-['health','cotidiano','dançar 30 min ou passear com a dayra por 30 min','purple',''],
-['projects','clube do livro','terminar a leitura da semana','magenta',''],
-['projects','música','trabalhar na identidade visual','magenta',''],
-['projects','música','procurar editais de festivais','magenta',''],
-['projects','música','trabalhar nas composições','magenta',''],
-['projects','ateliê','terminar biscuit\ncomprar peças','purple','green'],
-['projects','ateliê','trabalhar mais posts','purple','yellow'],
-['projects','ateliê','procurar novas feiras','purple',''],
-['projects','ateliê','fazer bordado natal','purple',''],
-['studies','música','fazer exercícios de acordes','cream','green'],
-['studies','música','rever canções','cream',''],
-['studies','música','estudar escalas maiores','cream','green'],
-['studies','música','estudar campo harmônico para próxima aula','cream',''],
-['studies','música','fazer exercícios de tétrades','cream','green'],
-['studies','inglês','fazer conversação','purple','green'],
-['studies','espanhol','estudar primeiros módulos','magenta',''],
-['studies','libras','começar o curso do if','magenta',''],
-['studies','linguagem','fazer atividades','cream','green'],
-['spirituality','leitura','livro dos médiuns','magenta',''],
-['spirituality','leitura','livro dos espíritos','magenta',''],
-['spirituality','trabalho','preparar estudos','purple','green']
-].map((x,i)=>({id:'seed-'+i,category:x[0],group:x[1],title:x[2],color:x[3],priority:x[4],done:false,notes:'',due:''}));
-const names={health:'health',projects:'projects',studies:'studies',spirituality:'spirituality',random:'random items'};
-let tasks;
-try{tasks=JSON.parse(localStorage.getItem('taskboard-v1'))||seed}catch(e){tasks=seed}
-let editing=null;
-let activeTheme=null;
-const $=id=>document.getElementById(id);
-const themeDefaults=[
- {name:'rosa original',primary:'#e991f6',background:'#fff7ff',card:'#fbeaff',accent:'#8e16a8'},
- {name:'oceano',primary:'#78c9df',background:'#effaff',card:'#d9f2fa',accent:'#167b9b'},
- {name:'floresta',primary:'#8dc9a0',background:'#f3fff5',card:'#dff3e3',accent:'#28784a'},
- {name:'noturno',primary:'#625080',background:'#171323',card:'#332844',accent:'#a96bd0'}
-];
-function getThemes(){try{return JSON.parse(localStorage.getItem('taskboard-themes')||'[]')}catch(e){return []}}
-function applyTheme(t){
- activeTheme=t||themeDefaults[0];
- const r=document.documentElement;
- r.style.setProperty('--theme-primary',activeTheme.primary);
- r.style.setProperty('--page-bg',activeTheme.background);
- r.style.setProperty('--theme-card',activeTheme.card);
- r.style.setProperty('--theme-accent',activeTheme.accent);
- localStorage.setItem('taskboard-active-theme',JSON.stringify(activeTheme));
+<style>
+.board {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 12px;
+  align-items: stretch;
 }
-function refreshThemeSelect(){
- const all=[...themeDefaults,...getThemes()];
- $('savedThemes').innerHTML='<option value="">selecione um tema salvo</option>'+all.map((t,i)=>`<option value="${i}">${safe(t.name)}</option>`).join('');
-}
-function openThemeDialog(){refreshThemeSelect();$('themeDialog').showModal()}
 
-function save(){localStorage.setItem('taskboard-v1',JSON.stringify(tasks));render()}
-function safe(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function card(t){return `<article class="task ${t.color||'cream'} ${t.done?'done':''}" draggable="true" data-id="${safe(t.id)}" title="${safe(t.notes||'clique para editar')}">
- ${t.priority?`<span class="flag ${t.priority}" title="${t.priority==='green'?'tá de boa':t.priority==='yellow'?'dá atenção aqui':'urgente'}"></span>`:''}
- <small>${safe(t.group||names[t.category]||'tarefa')}</small><div class="task-title">${safe(t.title)}</div>
- <div class="task-meta">
- ${t.due?`<span class="mini-tag due-tag ${t.due < new Date().toISOString().slice(0,10) && !t.done?'late':''}">📅 ${safe(t.due)}</span>`:''}
- ${t.time?`<span class="mini-tag">⏱ ${safe(t.time)}</span>`:''}
- ${(t.tags||[]).map(tag=>`<span class="mini-tag">#${safe(tag)}</span>`).join('')}
- </div>
- <div class="task-tools"><button data-action="done" title="concluir">${t.done?'↶':'✓'}</button><button data-action="edit" title="editar">✎</button><button data-action="delete" title="excluir">×</button></div>
- </article>`}
-function render(){
- const query=$('search').value.trim().toLowerCase(),filter=$('filter').value;
- const visible=tasks.filter(t=>(!query||(t.title+' '+t.group+' '+t.notes).toLowerCase().includes(query))&&(filter==='all'||(filter==='open'&&!t.done)||(filter==='done'&&t.done)||(filter===t.priority)));
- const cats=['health','projects','studies','spirituality'];
- $('board').innerHTML=cats.map(cat=>`<section class="column" data-category="${cat}"><div class="column-head">${names[cat]}<span>${visible.filter(t=>t.category===cat).length} tarefas</span></div><div class="task-list" data-drop="${cat}">${visible.filter(t=>t.category===cat).map(card).join('')}<button class="add-card" data-add="${cat}">+ adicionar</button></div></section>`).join('');
- $('randomList').innerHTML=visible.filter(t=>t.category==='random').map(card).join('')||'<div class="empty">arraste uma tarefa para cá ou adicione uma nova ✨</div>';
- const done=tasks.filter(t=>t.done).length;$('summary').textContent=`${done} de ${tasks.length} tarefas concluídas · seus dados ficam salvos neste navegador`;
+.column {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 280px;
+  box-shadow: 0 8px 24px #8f344014;
 }
-function openEditor(t=null,category='health'){
- editing=t?.id||null;$('dialogTitle').textContent=t?'editar tarefa':'nova tarefa';
- $('taskTitle').value=t?.title||'';$('taskCategory').value=t?.category||category;$('taskColor').value=t?.color||'cream';$('taskPriority').value=t?.priority||'';$('taskDue').value=t?.due||'';$('taskTime').value=t?.time||'';$('taskTags').value=(t?.tags||[]).join(', ');$('taskNotes').value=t?.notes||'';
- $('taskDialog').showModal();$('taskTitle').focus();
+
+.column-head {
+  padding: 17px 8px;
+  overflow-wrap: anywhere;
+  border-bottom: 1px solid #ffffffaa;
 }
-$('newTask').onclick=()=>openEditor();$('cancelDialog').onclick=()=>$('taskDialog').close();
-$('taskForm').onsubmit=e=>{e.preventDefault();const data={title:$('taskTitle').value.trim(),category:$('taskCategory').value,color:$('taskColor').value,priority:$('taskPriority').value,due:$('taskDue').value,time:$('taskTime').value,tags:$('taskTags').value.split(',').map(x=>x.trim()).filter(Boolean),notes:$('taskNotes').value,group:$('taskCategory').value==='random'?'aleatório':names[$('taskCategory').value],done:false};
- if(editing){const old=tasks.find(t=>t.id===editing);Object.assign(old,data,{done:old.done})}else tasks.push({...data,id:'task-'+Date.now()});
- $('taskDialog').close();save()};
-$('board').addEventListener('click',e=>{
- const add=e.target.closest('[data-add]');if(add){openEditor(null,add.dataset.add);return}
- const article=e.target.closest('.task');if(!article)return;const t=tasks.find(x=>x.id===article.dataset.id);if(!t)return;
- const action=e.target.dataset.action;if(action==='done'){t.done=!t.done;save()}else if(action==='delete'){if(confirm('excluir esta tarefa?')){tasks=tasks.filter(x=>x.id!==t.id);save()}}else openEditor(t);
+
+.column-head span {
+  display: block;
+  margin-top: 6px;
+  font: 10px "Trebuchet MS",sans-serif;
+  opacity: .7;
+  letter-spacing: 0;
+}
+
+.task-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 11px;
+  flex: 1;
+  min-height: 190px;
+}
+
+.task {
+  width: calc(50% - 5px);
+  min-width: 0;
+  min-height: 105px;
+  position: relative;
+  padding: 12px 10px;
+  border: 1px solid #ffffffaa;
+  border-radius: 14px;
+  box-shadow: 0 5px 13px #70475b20;
+  cursor: grab;
+  overflow-wrap: anywhere;
+  transition: .15s;
+}
+
+.task:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 9px 18px #70475b25;
+}
+
+.task.dragging { opacity: .3; }
+
+.task.cream {
+  background: linear-gradient(145deg,#fff,#fff0e9);
+  color: #633b43;
+}
+
+.task.purple {
+  background: linear-gradient(145deg,#e8a0a0,#cf858c);
+  color: white;
+}
+
+.task.magenta {
+  background: linear-gradient(145deg,#a82f43,#d86c79);
+  color: white;
+}
+
+.task.done { opacity: .5; }
+
+.task.done .task-title {
+  text-decoration: line-through;
+}
+
+.task small {
+  display: block;
+  font-size: 8px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: .8px;
+  margin-bottom: 8px;
+  opacity: .8;
+}
+
+.task-title {
+  font-size: 10px;
+  font-weight: bold;
+  line-height: 1.5;
+  text-transform: uppercase;
+  white-space: pre-wrap;
+  padding-right: 10px;
+}
+
+.flag {
+  position: absolute;
+  right: 7px;
+  top: 7px;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+}
+
+.task-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 8px;
+}
+
+.mini-tag {
+  background: #ffffffbb;
+  color: #70424c;
+  padding: 4px 6px;
+  border-radius: 20px;
+  font-size: 8px;
+}
+
+.due-tag { background: #ffe2b8; }
+.due-tag.late { background: #ffd0d0; color: #8c3030; }
+
+.task-tools {
+  display: flex;
+  gap: 3px;
+  justify-content: flex-end;
+  margin-top: 8px;
+}
+
+.task-tools button {
+  font-size: 10px;
+  padding: 4px 7px;
+  border: 0;
+  background: #ffffffbb;
+  color: #713e46;
+  border-radius: 7px;
+}
+
+.add-card {
+  width: calc(50% - 5px);
+  min-height: 42px;
+  border: 1px dashed #c67d91;
+  background: #ffffff70;
+  color: #963e4c;
+  font-size: 11px;
+  box-shadow: none;
+}
+
+.empty {
+  width: 100%;
+  text-align: center;
+  padding: 25px 8px;
+  color: #a46d78;
+  font-size: 11px;
+}
+
+.drop-active {
+  outline: 2px dashed var(--red);
+  outline-offset: -5px;
+}
+
+.footer {
+  text-align: right;
+  font-size: 10px;
+  color: #986b75;
+  padding: 4px;
+}
+
+dialog {
+  border: 1px solid #edc3c8;
+  border-radius: 23px;
+  padding: 0;
+  width: min(450px,calc(100% - 25px));
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 70px #35103c44;
+  color: var(--ink);
+}
+
+dialog::backdrop { background: #35103c66; }
+
+.modal {
+  padding: 22px;
+  background: linear-gradient(145deg,#fff,#fff0f0);
+}
+
+.modal h2 {
+  color: var(--red);
+  font: normal 22px Georgia,serif;
+  margin: 0 0 17px;
+}
+
+.form-grid {
+  display: grid;
+  gap: 12px;
+}
+
+.form-grid label {
+  display: grid;
+  gap: 6px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+@media(max-width:1100px) {
+  .board { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .app { grid-template-columns: 220px minmax(0,1fr); }
+}
+
+@media(max-width:700px) {
+  .app {
+    grid-template-columns: 1fr;
+    padding: 10px;
+  }
+
+  .random-panel { min-height: 180px; }
+
+  .random-list .task { width: calc(50% - 5px); }
+
+  .hero {
+    padding: 20px;
+    min-height: 140px;
+    border-radius: 22px;
+  }
+
+  .paper-art { display: none; }
+
+  .toolbar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .toolbar input,.toolbar select {
+    width: 100%;
+    grid-column: 1/-1;
+  }
+
+  .board { grid-template-columns: 1fr; }
+
+  .column { min-height: 180px; }
+
+  .task { min-height: 105px; }
+
+  .task-tools button { padding: 6px 9px; }
+
+  .form-row { grid-template-columns: 1fr 1fr; }
+}
+</style>
+
+<body>
+
+<div class="app">
+
+  <aside class="sidebar">
+    <div class="side-head">✿ random items ✿</div>
+
+    <div class="panel random-panel">
+      <div class="random-list" id="randomList"></div>
+
+      <div class="legend">
+        <div><span class="burst green"></span> tá de boa</div>
+        <div><span class="burst yellow"></span> dá atenção aqui</div>
+        <div><span class="burst red"></span> urgente!!</div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+
+    <header class="hero">
+      <div class="hero-copy">
+        <h1>um passo de cada vez ♡</h1>
+
+        <p>
+          organize suas ideias, cuide das suas tarefas
+          e construa sua rotina com calma.
+        </p>
+
+        <div class="hero-actions">
+          <button class="primary" id="newTask">+ nova tarefa</button>
+          <button id="randomPick">escolher uma aleatória</button>
+          <button id="newGrid">+ novo grid</button>
+        </div>
+      </div>
+
+      <div class="paper-art" aria-hidden="true">
+        <i style="--c:#fff0ee;--r:8deg"></i>
+        <i style="--c:#b83242;--r:-4deg"></i>
+        <i style="--c:#e9a2a6;--r:9deg"></i>
+        <i style="--c:#fff5ee;--r:12deg"></i>
+        <i style="--c:#cf858c;--r:5deg"></i>
+      </div>
+    </header>
+
+    <div class="toolbar">
+      <input id="search" placeholder="buscar tarefa...">
+
+      <select id="filter">
+        <option value="all">todas as tarefas</option>
+        <option value="open">em andamento</option>
+        <option value="done">concluídas</option>
+        <option value="green">tá de boa</option>
+        <option value="yellow">atenção</option>
+        <option value="red">urgente</option>
+      </select>
+
+      <button id="exportBtn">↓ exportar backup</button>
+      <button id="importBtn">↑ importar</button>
+      <input type="file" id="importFile" accept="application/json" hidden>
+    </div>
+
+    <section class="board" id="board"></section>
+
+    <div class="footer" id="summary"></div>
+
+  </main>
+</div>
+
+<!-- MODAL DE TAREFA -->
+
+<dialog id="taskDialog">
+  <form class="modal" id="taskForm">
+
+    <h2 id="dialogTitle">nova tarefa ♡</h2>
+
+    <div class="form-grid">
+
+      <label>
+        título
+        <input id="taskTitle" required maxlength="90"
+          placeholder="ex.: estudar harmonia">
+      </label>
+
+      <div class="form-row">
+
+        <label>
+          grid
+          <select id="taskCategory"></select>
+        </label>
+
+        <label>
+          cartão
+          <select id="taskColor">
+            <option value="cream">branco</option>
+            <option value="purple">rosé</option>
+            <option value="magenta">vermelho</option>
+          </select>
+        </label>
+
+      </div>
+
+      <div class="form-row">
+
+        <label>
+          prioridade
+          <select id="taskPriority">
+            <option value="">sem marcador</option>
+            <option value="green">tá de boa</option>
+            <option value="yellow">atenção</option>
+            <option value="red">urgente</option>
+          </select>
+        </label>
+
+        <label>
+          prazo
+          <input id="taskDue" type="date">
+        </label>
+
+      </div>
+
+      <label>
+        tempo estimado
+        <select id="taskTime">
+          <option value="">não definido</option>
+          <option>5 min</option>
+          <option>15 min</option>
+          <option>30 min</option>
+          <option>1 hora</option>
+          <option>2 horas</option>
+          <option>meio período</option>
+          <option>dia inteiro</option>
+        </select>
+      </label>
+
+      <label>
+        tags (separe por vírgula)
+        <input id="taskTags" maxlength="120"
+          placeholder="ex.: foco, reunião, pessoal">
+      </label>
+
+      <label>
+        anotações
+        <textarea id="taskNotes" rows="3"
+          placeholder="detalhes, links ou lembretes..."></textarea>
+      </label>
+
+    </div>
+
+    <div class="modal-actions">
+      <button type="button" id="cancelDialog">cancelar</button>
+      <button class="primary" type="submit">salvar tarefa</button>
+    </div>
+
+  </form>
+</dialog>
+
+<!-- MODAL DE NOVO GRID -->
+
+<dialog id="gridDialog">
+  <form class="modal" id="gridForm">
+
+    <h2>criar novo grid ✿</h2>
+
+    <div class="form-grid">
+      <label>
+        nome do novo grid
+        <input id="gridName" maxlength="30" required
+          placeholder="ex.: trabalho, hobbies, casa...">
+      </label>
+    </div>
+
+    <div class="modal-actions">
+      <button type="button" id="cancelGrid">cancelar</button>
+      <button type="submit" class="primary">criar grid</button>
+    </div>
+
+  </form>
+</dialog>
+
+<script>
+const $ = id => document.getElementById(id);
+
+// CATEGORIAS INICIAIS
+
+const defaultGrids = [
+  {id:'health',name:'health'},
+  {id:'projects',name:'projects'},
+  {id:'studies',name:'studies'},
+  {id:'spirituality',name:'spirituality'}
+];
+
+// DADOS
+
+let tasks = [];
+let customGrids = [];
+let editing = null;
+let dragged = null;
+
+try {
+  tasks = JSON.parse(localStorage.getItem('taskboard-v2')) || [];
+  customGrids = JSON.parse(localStorage.getItem('taskboard-grids-v2')) || [];
+} catch(e) {
+  tasks = [];
+  customGrids = [];
+}
+
+const allGrids = () => [...defaultGrids,...customGrids];
+
+function gridName(id) {
+  return allGrids().find(g=>g.id===id)?.name || 'random items';
+}
+
+function save() {
+  localStorage.setItem('taskboard-v2',JSON.stringify(tasks));
+  render();
+}
+
+function saveGrids() {
+  localStorage.setItem(
+    'taskboard-grids-v2',
+    JSON.stringify(customGrids)
+  );
+}
+
+// ATUALIZAR CATEGORIAS
+
+function updateCategories() {
+  const select = $('taskCategory');
+  const current = select.value;
+
+  select.innerHTML = '';
+
+  [...allGrids(),{id:'random',name:'random items'}].forEach(g=>{
+    const option = document.createElement('option');
+    option.value = g.id;
+    option.textContent = g.name;
+    select.appendChild(option);
+  });
+
+  if ([...select.options].some(o=>o.value===current)) {
+    select.value=current;
+  }
+}
+
+// CRIAR GRID
+
+function createGrid(name) {
+  const id = 'grid-'+Date.now();
+
+  customGrids.push({id,name});
+
+  saveGrids();
+  updateCategories();
+  render();
+}
+
+// EDITAR E CRIAR TAREFAS
+
+function openEditor(task=null,category='health') {
+  editing = task?.id || null;
+
+  updateCategories();
+
+  $('dialogTitle').textContent =
+    task ? 'editar tarefa' : 'nova tarefa ♡';
+
+  $('taskTitle').value = task?.title || '';
+  $('taskCategory').value = task?.category || category;
+  $('taskColor').value = task?.color || 'cream';
+  $('taskPriority').value = task?.priority || '';
+  $('taskDue').value = task?.due || '';
+  $('taskTime').value = task?.time || '';
+  $('taskTags').value = (task?.tags || []).join(', ');
+  $('taskNotes').value = task?.notes || '';
+
+  $('taskDialog').showModal();
+  $('taskTitle').focus();
+}
+
+$('newTask').onclick = () => openEditor();
+
+$('cancelDialog').onclick = () => {
+  $('taskDialog').close();
+};
+
+$('taskForm').onsubmit = e => {
+  e.preventDefault();
+
+  const data = {
+    title:$('taskTitle').value.trim(),
+    category:$('taskCategory').value,
+    color:$('taskColor').value,
+    priority:$('taskPriority').value,
+    due:$('taskDue').value,
+    time:$('taskTime').value,
+    tags:$('taskTags').value.split(',')
+      .map(x=>x.trim()).filter(Boolean),
+    notes:$('taskNotes').value,
+    done:false
+  };
+
+  if (editing) {
+    const old = tasks.find(t=>t.id===editing);
+
+    if (old) {
+      Object.assign(old,data,{done:old.done});
+    }
+  } else {
+    tasks.push({
+      ...data,
+      id:'task-'+Date.now()
+    });
+  }
+
+  $('taskDialog').close();
+  save();
+};
+
+// CRIAR NOVO GRID
+
+$('newGrid').onclick = () => {
+  $('gridName').value='';
+  $('gridDialog').showModal();
+};
+
+$('cancelGrid').onclick = () => {
+  $('gridDialog').close();
+};
+
+$('gridForm').onsubmit = e => {
+  e.preventDefault();
+
+  const name = $('gridName').value.trim();
+
+  if (!name) return;
+
+  const exists = allGrids().some(
+    g=>g.name.toLowerCase()===name.toLowerCase()
+  );
+
+  if (exists) {
+    alert('Esse grid já existe!');
+    return;
+  }
+
+  createGrid(name);
+  $('gridDialog').close();
+};
+
+// SEGURANÇA DE TEXTO
+
+function safe(s) {
+  return String(s??'').replace(/[&<>"']/g,c=>({
+    '&':'&amp;',
+    '<':'&lt;',
+    '>':'&gt;',
+    '"':'&quot;',
+    "'":'&#39;'
+  }[c]));
+}
+
+// CARTÕES
+
+function card(t) {
+  const today = new Date().toISOString().slice(0,10);
+
+  return `
+  <article class="task ${safe(t.color||'cream')} ${t.done?'done':''}"
+    draggable="true" data-id="${safe(t.id)}">
+
+    ${t.priority ?
+      `<span class="flag ${safe(t.priority)}"></span>` : ''}
+
+    <small>${safe(gridName(t.category))}</small>
+
+    <div class="task-title">${safe(t.title)}</div>
+
+    <div class="task-meta">
+
+      ${t.due ? `
+        <span class="mini-tag due-tag ${t.due<today&&!t.done?'late':''}">
+          📅 ${safe(t.due)}
+        </span>` : ''}
+
+      ${t.time ? `
+        <span class="mini-tag">⏱ ${safe(t.time)}</span>` : ''}
+
+      ${(t.tags||[]).map(tag=>`
+        <span class="mini-tag">#${safe(tag)}</span>
+      `).join('')}
+
+    </div>
+
+    <div class="task-tools">
+      <button data-action="done" title="concluir">
+        ${t.done?'↶':'✓'}
+      </button>
+
+      <button data-action="edit" title="editar">✎</button>
+
+      <button data-action="delete" title="excluir">×</button>
+    </div>
+
+  </article>`;
+}
+
+// RENDERIZAR BOARD
+
+function render() {
+  const query = $('search').value.trim().toLowerCase();
+  const filter = $('filter').value;
+
+  const visible = tasks.filter(t => {
+    const text = (
+      t.title+' '+(t.category||'')+' '+
+      (t.notes||'')+' '+(t.tags||[]).join(' ')
+    ).toLowerCase();
+
+    const matchesSearch = !query || text.includes(query);
+
+    const matchesFilter =
+      filter==='all' ||
+      (filter==='open'&&!t.done) ||
+      (filter==='done'&&t.done) ||
+      filter===t.priority;
+
+    return matchesSearch && matchesFilter;
+  });
+
+  $('board').innerHTML = allGrids().map(g=>`
+    <section class="column">
+
+      <div class="column-head">
+        ${safe(g.name)}
+        <span>
+          ${visible.filter(t=>t.category===g.id).length} tarefas
+        </span>
+      </div>
+
+      <div class="task-list" data-drop="${safe(g.id)}">
+
+        ${visible.filter(t=>t.category===g.id).map(card).join('')}
+
+        <button class="add-card" data-add="${safe(g.id)}">
+          + adicionar
+        </button>
+
+      </div>
+    </section>
+  `).join('');
+
+  $('randomList').innerHTML =
+    visible.filter(t=>t.category==='random').map(card).join('') ||
+    '<div class="empty">seu espaço de tarefas aleatórias ✨</div>';
+
+  const done = tasks.filter(t=>t.done).length;
+
+  $('summary').textContent =
+    `${done} de ${tasks.length} tarefas concluídas · seus dados ficam salvos neste navegador`;
+}
+
+// CLIQUES NO BOARD
+
+function handleTaskClick(e) {
+  const add = e.target.closest('[data-add]');
+
+  if (add) {
+    openEditor(null,add.dataset.add);
+    return;
+  }
+
+  const article = e.target.closest('.task');
+  if (!article) return;
+
+  const task = tasks.find(t=>t.id===article.dataset.id);
+  if (!task) return;
+
+  const action = e.target.dataset.action;
+
+  if (action==='done') {
+    task.done=!task.done;
+    save();
+
+  } else if (action==='delete') {
+    if (confirm('excluir esta tarefa?')) {
+      tasks=tasks.filter(t=>t.id!==task.id);
+      save();
+    }
+
+  } else {
+    openEditor(task);
+  }
+}
+
+$('board').addEventListener('click',handleTaskClick);
+$('randomList').addEventListener('click',handleTaskClick);
+
+// ARRASTAR TAREFAS ENTRE GRIDS
+
+document.addEventListener('dragstart',e=>{
+  const article=e.target.closest('.task');
+  if (!article) return;
+
+  dragged=article.dataset.id;
+  article.classList.add('dragging');
 });
-$('randomList').addEventListener('click',e=>{const article=e.target.closest('.task');if(!article)return;const t=tasks.find(x=>x.id===article.dataset.id);if(!t)return;const a=e.target.dataset.action;if(a==='done'){t.done=!t.done;save()}else if(a==='delete'){if(confirm('excluir esta tarefa?')){tasks=tasks.filter(x=>x.id!==t.id);save()}}else openEditor(t)});
-let dragged=null;
-document.addEventListener('dragstart',e=>{const a=e.target.closest('.task');if(a){dragged=a.dataset.id;a.classList.add('dragging')}});
-document.addEventListener('dragend',e=>{e.target.closest('.task')?.classList.remove('dragging');dragged=null});
-document.addEventListener('dragover',e=>{if(e.target.closest('[data-drop]'))e.preventDefault()});
-document.addEventListener('drop',e=>{const zone=e.target.closest('[data-drop]');if(!zone||!dragged)return;e.preventDefault();const t=tasks.find(x=>x.id===dragged);if(t){t.category=zone.dataset.drop;t.group=names[t.category];save()}});
-$('search').oninput=render;$('filter').onchange=render;$('clearSearch').onclick=()=>{$('search').value='';$('filter').value='all';render()};
-$('randomPick').onclick=()=>{const open=tasks.filter(t=>!t.done);if(!open.length){alert('não há tarefas pendentes!');return}const t=open[Math.floor(Math.random()*open.length)];$('search').value=t.title;$('filter').value='all';render();document.querySelector(`[data-id="${CSS.escape(t.id)}"]`)?.scrollIntoView({behavior:'smooth',block:'center'})};
-$('exportBtn').onclick=()=>{const blob=new Blob([JSON.stringify(tasks,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='meu-board-backup.json';a.click();URL.revokeObjectURL(url)};
-$('importBtn').onclick=()=>$('importFile').click();
-$('importFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const data=JSON.parse(await f.text());if(!Array.isArray(data)||!data.every(t=>t.id&&t.title&&t.category))throw Error();if(confirm('substituir as tarefas atuais pelo backup?')){tasks=data;save()}}catch(err){alert('arquivo inválido. use um backup exportado por este board.')}e.target.value=''};
-$('themeBtn').onclick=openThemeDialog;
-$('closeTheme').onclick=()=>$('themeDialog').close();
-$('savedThemes').onchange=()=>{const i=$('savedThemes').value;if(i==='')return;const all=[...themeDefaults,...getThemes()];const t=all[Number(i)];$('themeName').value=t.name;$('themePrimary').value=t.primary;$('themeBackground').value=t.background;$('themeCard').value=t.card;$('themeAccent').value=t.accent;applyTheme(t)};
-$('themeForm').onsubmit=e=>{e.preventDefault();const t={name:$('themeName').value.trim(),primary:$('themePrimary').value,background:$('themeBackground').value,card:$('themeCard').value,accent:$('themeAccent').value};const saved=getThemes();const idx=saved.findIndex(x=>x.name.toLowerCase()===t.name.toLowerCase());if(idx>=0)saved[idx]=t;else saved.push(t);localStorage.setItem('taskboard-themes',JSON.stringify(saved));applyTheme(t);refreshThemeSelect();$('themeDialog').close()};
-$('deleteTheme').onclick=()=>{const name=$('themeName').value.trim();const saved=getThemes().filter(t=>t.name.toLowerCase()!==name.toLowerCase());localStorage.setItem('taskboard-themes',JSON.stringify(saved));applyTheme(themeDefaults[0]);refreshThemeSelect();$('themeName').value=''};
-try{const stored=JSON.parse(localStorage.getItem('taskboard-active-theme'));applyTheme(stored||themeDefaults[0])}catch(e){applyTheme(themeDefaults[0])}
+
+document.addEventListener('dragend',e=>{
+  e.target.closest('.task')?.classList.remove('dragging');
+
+  document.querySelectorAll('.task-list').forEach(el=>{
+    el.classList.remove('drop-active');
+  });
+
+  dragged=null;
+});
+
+document.addEventListener('dragover',e=>{
+  const zone=e.target.closest('[data-drop]');
+
+  if (zone) {
+    e.preventDefault();
+    zone.classList.add('drop-active');
+  }
+});
+
+document.addEventListener('dragleave',e=>{
+  const zone=e.target.closest('[data-drop]');
+
+  if (zone && !zone.contains(e.relatedTarget)) {
+    zone.classList.remove('drop-active');
+  }
+});
+
+document.addEventListener('drop',e=>{
+  const zone=e.target.closest('[data-drop]');
+
+  if (!zone || !dragged) return;
+
+  e.preventDefault();
+
+  const task=tasks.find(t=>t.id===dragged);
+
+  if (task) {
+    task.category=zone.dataset.drop;
+    save();
+  }
+});
+
+// BUSCA E FILTROS
+
+$('search').oninput=render;
+$('filter').onchange=render;
+
+$('search').addEventListener('keydown',e=>{
+  if (e.key==='Escape') {
+    $('search').value='';
+    render();
+  }
+});
+
+// TAREFA ALEATÓRIA
+
+$('randomPick').onclick=()=>{
+  const open=tasks.filter(t=>!t.done);
+
+  if (!open.length) {
+    alert('não há tarefas pendentes!');
+    return;
+  }
+
+  const task=open[Math.floor(Math.random()*open.length)];
+
+  $('search').value=task.title;
+  $('filter').value='all';
+
+  render();
+
+  document.querySelector(`[data-id="${CSS.escape(task.id)}"]`)
+    ?.scrollIntoView({behavior:'smooth',block:'center'});
+};
+
+// EXPORTAR BACKUP
+
+$('exportBtn').onclick=()=>{
+  const backup={
+    tasks,
+    customGrids
+  };
+
+  const blob=new Blob(
+    [JSON.stringify(backup,null,2)],
+    {type:'application/json'}
+  );
+
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+
+  a.href=url;
+  a.download='meu-board-backup.json';
+  a.click();
+
+  URL.revokeObjectURL(url);
+};
+
+// IMPORTAR BACKUP
+
+$('importBtn').onclick=()=>{
+  $('importFile').click();
+};
+
+$('importFile').onchange=async e=>{
+  const file=e.target.files[0];
+  if (!file) return;
+
+  try {
+    const data=JSON.parse(await file.text());
+
+    const importedTasks=Array.isArray(data)?data:data.tasks;
+    const importedGrids=Array.isArray(data)?[]:data.customGrids;
+
+    if (
+      !Array.isArray(importedTasks) ||
+      !importedTasks.every(t=>t.id&&t.title&&t.category)
+    ) {
+      throw Error('Arquivo inválido');
+    }
+
+    if (
+      importedGrids!==undefined &&
+      (!Array.isArray(importedGrids) ||
+       !importedGrids.every(g=>g.id&&g.name))
+    ) {
+      throw Error('Grids inválidos');
+    }
+
+    if (confirm('Substituir as tarefas e grids atuais pelo backup?')) {
+      tasks=importedTasks;
+      customGrids=importedGrids||[];
+
+      saveGrids();
+      updateCategories();
+      save();
+    }
+
+  } catch(err) {
+    alert('Arquivo inválido. Selecione um backup exportado pelo board.');
+  }
+
+  e.target.value='';
+};
+
+// INICIALIZAÇÃO
+
+updateCategories();
 render();
+
 </script>
 </body>
 </html>
